@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DB_DSN: host=postgres user=thuat password=123456 dbname=shortener port=5432 sslmode=disable
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: thuat
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: shortener
+
+  redis:
+    image: redis:7

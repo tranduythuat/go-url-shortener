@@ -1,0 +1,29 @@
+Phase 1 (Nâng cấp core)
+
+Custom slug
+
+Expiration
+
+Click counter
+
+Rate limit
+
+Phase 2 (User system)
+
+JWT auth
+
+User-owned URLs
+
+Dashboard API
+
+Phase 3 (Production)
+
+Analytics
+
+Background worker
+
+Monitoring
+
+Docker + docker-compose
+
+CI/CD

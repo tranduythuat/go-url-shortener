@@ -1,0 +1,28 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DB_DSN: host=postgres user=thuat password=123456 dbname=shortener port=5432 sslmode=disable
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: thuat
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: shortener
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
